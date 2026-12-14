@@ -3,18 +3,19 @@
 ![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Redux%20%7C%20FastAPI%20%7C%20LangGraph%20%7C%20Groq-blue)
 ![Pharma QMS](https://img.shields.io/badge/Domain-Pharma%20QMS%20(21%20CFR%20211.198)-emerald)
 
-An enterprise-grade, AI-powered Quality Management System (QMS) Customer Complaint Handling platform engineered for Pharmaceutical Manufacturing (Active Pharmaceutical Ingredients - API & Finished Dosage Forms - FDF). Compliant with FDA cGMP (21 CFR Part 211.198) and ICH Q9 Quality Risk Management guidelines.
+A prototype that turns the text of a pharmaceutical customer complaint into a structured quality record, with a risk score and suggested corrective actions. Its fields and risk scoring are modelled on FDA 21 CFR 211.198 and ICH Q9. It has not been validated or certified for regulatory use.
 
 ---
 
 ## 🌟 Key Features & AI Capabilities
 
-- **Automated QMS Entity Extraction**: LangGraph AI agent parses raw customer complaint emails, PDF documents, or text logs into structured pharma fields (`product_name`, `batch_number`, `defect_category`, `customer_name`, `storage_condition`).
+- **Automated QMS Entity Extraction**: LangGraph AI agent parses customer complaint emails and text into structured pharma fields (`product_name`, `batch_number`, `defect_category`, `customer_name`, `storage_condition`).
 - **QMS Data Completeness Checker**: Evaluates mandatory regulatory fields and outputs a real-time data completeness score ($0-100\%$) and missing field flags.
 - **Duplicate Complaint & Pattern Detection**: Queries historical QMS database for matching batch numbers (`BAT-xxxx`) or product defect patterns, escalating risk to `HIGH - Potential Systemic Batch Issue`.
 - **AI Risk Assessment & RPN Engine**: Calculates Risk Priority Number ($RPN = \text{Severity} \times \text{Probability} \times \text{Detectability}$), classifies Risk Level (`Critical`, `Major`, `Minor`), and flags mandatory **FDA 3-Day Field Alert Report (FAR)** reportable events.
 - **Root Cause Analysis (RCA) & CAPA Recommendation**: Proposes 5-Why / Fishbone root cause hypotheses tailored to pharma manufacturing alongside actionable Corrective and Preventive Action (CAPA) plans with target departments.
 - **Executive QMS Summary Generator**: Generates concise 3-sentence review board summaries.
+- **File Upload**: Reads plain-text files such as `.txt` and `.eml`. Text extraction for PDF and Word files is not implemented yet, so paste their text instead.
 - **Interactive QMS Dashboard**: Real-time KPI counter cards, API vs FDF product type filters, status dropdowns, search bar, and audit trail detail modals.
 
 ---
@@ -32,7 +33,7 @@ An enterprise-grade, AI-powered Quality Management System (QMS) Customer Complai
 
 ```mermaid
 graph TD
-    A[Customer Email / PDF / Text Intake] --> B[React UI Frontend + Redux Store]
+    A[Customer Email / Text Intake] --> B[React UI Frontend + Redux Store]
     B -->|POST /api/complaints/analyze| C[FastAPI Backend Engine]
     C --> D[LangGraph StateGraph Workflow]
     D --> E[Node 1: Entity Extraction - Groq LLM]
